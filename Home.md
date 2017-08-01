@@ -100,6 +100,7 @@ Istio can also perform health checks against a load balancing pool. A microservi
 Istio can also be used to specify maximum active connections to a microservice, or maximum pending requests. We can set destination microservice maximum connections to N and maximum pending requests to M. Thus, if we sent more than N+M requests at once to the microservice, it will have M pending requests and deny any additional requests until the pending request is processed.
 
 **Give it a try**
+
 In our new journey we show how you can deploy a Java MicroProfile microservices application leveraging Istio capabilities to introduce resiliency. MicroProfile is an open source baseline platform definition that optimizes Enterprise Java for microservices architecture 
 
 You’ll learn how Istio resiliency features such as health checks, timeouts, retries, ensure request buffering or reliable communication between microservices can be enabled without requiring changes to your microservice code. We’ve also integrated the journey with Bluemix DevOps Toolchain to provide a one-click deployment for anyone who wants to try it out quickly. Please use the journey, extend it, and send your feedback. As with every IBM Code journeys, all pull requests are welcome!
