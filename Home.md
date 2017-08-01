@@ -81,10 +81,10 @@ Microservices and 12 factor applications solved a lot of issues with monolithic 
 In this blog we dive into how Istio can be leveraged to make your application fault tolerant and resilient? How do we introduce health checks, timeouts, retries, ensure request buffering or reliable communication between microservices? Some of these features are coming built in microservices framework, but often they are language specific, or you have to accommodate for it in your application code. How do we introduce it without changing the application code? Service-mesh architecture attempts to solve these issues. Istio provides an easy way to create this service mesh by deploying a control plane and injecting sidecars containers alongside your microservice.
 
 Istio adds fault tolerance to your application without any changes to code. Some of resiliency features it supports are:
-•	Retries/Timeouts
-•	Circuit breakers
-•	Health checks
-•	Control connection pool size and request load
+- Retries/Timeouts
+- Circuit breakers
+- Health checks
+- Control connection pool size and request load
 
 **Circuit Breakers**
 Circuit breaking is a critical component of distributed systems. When we apply a circuit breaker to an entity, and if failures reach a certain threshold, subsequent calls to that entity should automatically fail, without applying additional pressure on the failed entity and paying for communication costs. If done right, there should be a fallback for that entity which handles the response for failure It’s nearly always better to fail quickly and apply backpressure downstream as soon as possible. Envoy enforces circuit-breaking limits at the network level as opposed to having to configure and code each application independently. 
