@@ -38,9 +38,9 @@ The focus in Java microservices innovations is on packaging everything together 
 
 ![Flow](https://github.com/IBM/resilient-java-microservices-with-istio/blob/master/images/microprofile-istio.png)
 
-1.In this step, the user deploys a Java application that is configured to run in a Kubernetes Cluster The application, MicroProfile, is composed of five microservices. The application is written in Angular and Java. The 'Vote' microservice has two versions. V1 stores its data locally and V2 stores its data with the Cloudant Database. User ensures Istio service mesh control plane is running on Kubernetes. 
+1. In this step, the user deploys a Java application that is configured to run in a Kubernetes Cluster The application, MicroProfile, is composed of five microservices. The application is written in Angular and Java. The 'Vote' microservice has two versions. V1 stores its data locally and V2 stores its data with the Cloudant Database. User ensures Istio service mesh control plane is running on Kubernetes. 
 
-2.To enable the application to use Istio features, user injects Istio envoys on the application. Envoys are deployed as sidecars on each microservice. Injecting Envoy into microservice means that the Envoy sidecar would manage the ingoing and outgoing calls for the service. User also creates ingress to enable ingress traffic from Istio ingress.
+2. To enable the application to use Istio features, user injects Istio envoys on the application. Envoys are deployed as sidecars on each microservice. Injecting Envoy into microservice means that the Envoy sidecar would manage the ingoing and outgoing calls for the service. User also creates ingress to enable ingress traffic from Istio ingress.
 
 3. Having deployed the application, user now goes and configures some advanced Istio features for the MicroProfile. To enable traffic flow management, user modifies the service routes of the application based on weights and HTTP headers. At this stage, versions v1 and v2 of the 'Vote' microservice get 50% traffic each.
 
