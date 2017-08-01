@@ -106,8 +106,8 @@ You’ll learn how Istio resiliency features such as health checks, timeouts, re
 
 # Links
 
-https://developer.ibm.com/code/journey/deploy-microprofile-java-microservices-on-kubernetes/
-https://developer.ibm.com/code/2017/05/22/polyglot-microservices-and-the-sidecar-pattern
-https://developer.ibm.com/code/2017/04/25/java-microservices-containers-and-the-cloud/
+- https://developer.ibm.com/code/journey/deploy-microprofile-java-microservices-on-kubernetes/
+- https://developer.ibm.com/code/2017/05/22/polyglot-microservices-and-the-sidecar-pattern
+- https://developer.ibm.com/code/2017/04/25/java-microservices-containers-and-the-cloud/
 
 
