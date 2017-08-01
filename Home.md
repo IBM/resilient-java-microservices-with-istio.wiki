@@ -1,7 +1,7 @@
 Welcome to the resilient-java-microservices-with-istio wiki!
 
 # Short Name
-Make yourJava microservices resilient with Istio
+Make your Java microservices resilient with Istio
 
 # Short Description
 Enable your Java microservices with advanced resiliency and fault tolerance leveraging Istio
