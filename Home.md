@@ -38,15 +38,17 @@ The focus in Java microservices innovations is on packaging everything together 
 
 ![Flow](https://github.com/IBM/resilient-java-microservices-with-istio/blob/master/images/microprofile-istio.png)
 
-1.	In this step, the user deploys a Java application that is configured to run in a Kubernetes Cluster The application, MicroProfile, is composed of five microservices. The application is written in Angular and Java. The 'Vote' microservice has two versions. V1 stores its data locally and V2 stores its data with the Cloudant Database. User ensures Istio service mesh control plane is running on Kubernetes. 
+1.In this step, the user deploys a Java application that is configured to run in a Kubernetes Cluster The application, MicroProfile, is composed of five microservices. The application is written in Angular and Java. The 'Vote' microservice has two versions. V1 stores its data locally and V2 stores its data with the Cloudant Database. User ensures Istio service mesh control plane is running on Kubernetes. 
 
-2.	To enable the application to use Istio features, user injects Istio envoys on the application. Envoys are deployed as sidecars on each microservice. Injecting Envoy into microservice means that the Envoy sidecar would manage the ingoing and outgoing calls for the service. User also creates ingress to enable ingress traffic from Istio ingress.
+2.To enable the application to use Istio features, user injects Istio envoys on the application. Envoys are deployed as sidecars on each microservice. Injecting Envoy into microservice means that the Envoy sidecar would manage the ingoing and outgoing calls for the service. User also creates ingress to enable ingress traffic from Istio ingress.
 
-3.	Having deployed the application, user now goes and configures some advanced Istio features for the MicroProfile. To enable traffic flow management, user modifies the service routes of the application based on weights and HTTP headers. At this stage, versions v1 and v2 of the 'Vote' microservice get 50% traffic each.
+3. Having deployed the application, user now goes and configures some advanced Istio features for the MicroProfile. To enable traffic flow management, user modifies the service routes of the application based on weights and HTTP headers. At this stage, versions v1 and v2 of the 'Vote' microservice get 50% traffic each.
 
-4.	User then creates a Circuit Breaker for the Cloudant database. To deny when the service is trying to recover from internal errors and limit the maximum connections and pending requests to the 'Cloudant' microservice.
+4. User then creates a Circuit Breaker for the Cloudant database. We specify maximum active connections to Cloudant database, and maximum pending requests. If we sent more than allowed maximum requests at once to Cloudant, it will have pending requests up to the specified threshold and deny any additional requests until the pending requests are processed.
 
-5.	Finally, user creates a timeout and retries rule for the ‘Vote’ microservice. To retry and deny responses that excessed the response time. Moreover, the user creates a fault injection on Cloudant to simulate the failure situation and verify the timeout and retries rule works properly.
+5. Another type of circuit breaker which can be used is based on the health of the instances in a load balancing pool. User creates a load balancing pool with two instances of Cloudant, and then uses a circuit breaker which can detect and eject one of the instances when its no longer healthy.
+
+6. User creates a timeout and retries rule for the ‘Vote’ microservice connection to Cloudant. Once applied, this rule timeouts all the responses that take more than the allowed response time threshold. User also applies retries rule by telling Istio how many retries he wants, and what should be the timeout for retry. Moreover, the user creates a fault injection on Cloudant database to simulate the failure situation and verify the timeout and retries rule works properly.
 
 # Included components
 
@@ -91,7 +93,7 @@ Circuit breaking is a critical component of distributed systems. When we apply a
 Istio allows you to create route rules for your destination microservices where you can specify the timeout and retry policies. For e.g. you can create a route rule if your microservice does not respond within N seconds. Once applied, this rule will timeout all the responses that take more than N seconds in the destination service. You also can apply retries rule by telling Istio how many retries you want if a particular microservices is not reachable, and what should be the timeout for your retry. So if at attempt first your destination microservice is not reachable in N seconds, you can tell Istio to do M number of retires, and also increase the timeout for retries beyond N.
 
 **Health checks**
-Istio can also perform health checks against a load balancing pool. A microservice in a load balancing pool can have multiple deployed, and Istio distributes the traffic across those instances. If some of those instances are broken, Istio can perform health checks and eject any broken instance in your load balancing pool to avoid any further failure. 
+Istio can also perform health checks against a load balancing pool. A microservice in a load balancing pool can have multiple deployed instances, and Istio distributes the traffic across those instances. If some of those instances are broken, Istio can perform health checks and eject any broken instance in your load balancing pool to avoid any further failure. 
 
 **Control connection pool size and request load**
 
