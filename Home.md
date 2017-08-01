@@ -50,11 +50,11 @@ The focus in Java microservices innovations is on packaging everything together 
 
 # Included components
 
-•	Kubernetes Clusters (https://console.ng.bluemix.net/docs/containers/cs_ov.html#cs_ov)
-•	Istio (https://istio.io/)
-•	MicroProfile (https://microprofile.io)
-•	Bluemix DevOps Toolchain Service (https://console.ng.bluemix.net/catalog/services/continuous-delivery)
-•	Cloudant (https://www.ibm.com/analytics/us/en/technology/cloud-data-services/cloudant/)
+- Kubernetes Clusters (https://console.ng.bluemix.net/docs/containers/cs_ov.html#cs_ov)
+- Istio (https://istio.io/)
+- MicroProfile (https://microprofile.io)
+- Bluemix DevOps Toolchain Service (https://console.ng.bluemix.net/catalog/services/continuous-delivery)
+- Cloudant (https://www.ibm.com/analytics/us/en/technology/cloud-data-services/cloudant/)
 
 # Featured technologies
 
