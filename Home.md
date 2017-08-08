@@ -32,7 +32,9 @@ Tommy Li, Animesh Singh
 
 # Overview
 
-The focus in Java microservices innovations is on packaging everything together inside your jar/war files, essentially embedding lightweight application servers that boot quickly and have a simple configuration that only builds runtimes with the essential components. Building and packaging these Java microservice is one part of the story. How do we connect, manage and make them resilient? How do we enforce policy decisions such as fine-grained access control and rate limits? Service-mesh architecture attempts to solve these issues. Istio provides an easy way to create this service mesh. In this code we demonstrate how to build, deploy, connect your Java MicroProfile microservices leveraging Istio service mesh. We then show how to configure and use circuit breakers, timeouts/retries, rate limits and other advanced resiliency features from Istio without changing the application code.
+Building and packaging microservices is one part of the story. Given a highly salable and distributed microservices deployment is going to face failures at different layers, how do we and make these microservices resilient and fault tolerant? How do we enforce policy decisions such as fine-grained access control and rate limits? How do we enabled timeouts/retries, health checks etc? Even though some language specific frameworks address these issues, the implementation is often framework or language specific. If the underlying framework or language changes, the resiliency features need to be reimplemented or ported over. And in some cases, applications also have the responsibility of implementing the code and configuration required for resiliency and fault tolerance. A Service-mesh architecture attempts to solve these issues by extracting the common resiliency features needed by a microservice framework away from the applications and frameworks and into the platform itself.  Istio provides an easy way to create this service mesh. 
+
+In this code we demonstrate how to build, deploy, connect your Java MicroProfile microservices leveraging Istio service mesh. We then show how to configure and use circuit breakers, timeouts/retries, rate limits and other advanced resiliency features from Istio without changing the application code.
 
 # Flow
 
@@ -42,9 +44,7 @@ The focus in Java microservices innovations is on packaging everything together 
 
 2. To enable the application to use Istio features, user injects Istio envoys on the application. Envoys are deployed as sidecars on each microservice. Injecting Envoy into microservice means that the Envoy sidecar would manage the ingoing and outgoing calls for the service. User also creates ingress to enable ingress traffic from Istio ingress.
 
-3. Having deployed the application, user now goes and configures some advanced Istio features for the MicroProfile. To enable traffic flow management, user modifies the service routes of the application based on weights and HTTP headers. At this stage, versions v1 and v2 of the 'Vote' microservice get 50% traffic each.
-
-4. User then creates a Circuit Breaker for the Cloudant database. We specify maximum active connections to Cloudant database, and maximum pending requests. If we sent more than allowed maximum requests at once to Cloudant, it will have pending requests up to the specified threshold and deny any additional requests until the pending requests are processed.
+3. Having deployed the application, user now goes and configures some advanced Istio features for the MicroProfile. User creates a Circuit Breaker for the Cloudant database. We specify maximum active connections to Cloudant database, and maximum pending requests. If we sent more than allowed maximum requests at once to Cloudant, it will have pending requests up to the specified threshold and deny any additional requests until the pending requests are processed.
 
 5. Another type of circuit breaker which can be used is based on the health of the instances in a load balancing pool. User creates a load balancing pool with two instances of Cloudant, and then uses a circuit breaker which can detect and eject one of the instances when its no longer healthy.
 
